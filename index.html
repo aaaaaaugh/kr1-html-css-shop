@@ -1,16 +1,38 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Учебный интернет-магазин, созданный в рамках практических занятий.">
     <title>Главная — Учебный интернет-магазин</title>
+    <script>
+        // Выставляем тему до отрисовки страницы, чтобы не было «мигания».
+        (function () {
+            try {
+                var theme = localStorage.getItem('shop-theme');
+                if (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+                if (theme) {
+                    document.documentElement.setAttribute('data-theme', theme);
+                }
+            } catch (e) {}
+        })();
+    </script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="site-header">
         <div class="site-header__inner">
-            <a class="site-header__logo" href="index.html">ShopProject</a>
+            <div class="site-header__top">
+                <a class="site-header__logo" href="index.html">ShopProject</a>
+                <div class="site-header__actions">
+                    <a class="button button--secondary favorites-link" href="catalog.html?favorites=1">
+                        ♥ Избранное <span class="favorites-count" data-favorites-count>0</span>
+                    </a>
+                    <button class="button button--secondary" type="button" id="theme-toggle">🌙 Тёмная тема</button>
+                </div>
+            </div>
             <nav class="site-nav" aria-label="Основная навигация">
                 <ul class="site-nav__list">
                     <li class="site-nav__item">
@@ -37,6 +59,10 @@
     </header>
 
     <main>
+        <p class="success-message" id="success-message" role="status" hidden>
+            Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.
+        </p>
+
         <section class="hero">
             <h1>Добро пожаловать в учебный интернет-магазин</h1>
             <p>Здесь вы можете ознакомиться с каталогом товаров и оформить заказ через форму.</p>
@@ -54,25 +80,40 @@
                     <h3 class="product-card__title">Товар 1</h3>
                     <p class="product-card__description">Краткое описание учебного товара.</p>
                     <p class="product-card__price">Цена: 1000 руб.</p>
-                    <button class="button button--primary product-card__button" type="button" data-product="Товар 1">
-                        Заказать
-                    </button>
+                    <div class="product-card__actions">
+                        <button class="button button--primary product-card__button" type="button" data-product="Товар 1">
+                            Заказать
+                        </button>
+                        <button class="button button--secondary product-card__favorite" type="button" data-id="1" aria-pressed="false">
+                            ♡ В избранное
+                        </button>
+                    </div>
                 </article>
                 <article class="product-card">
                     <h3 class="product-card__title">Товар 2</h3>
                     <p class="product-card__description">Краткое описание учебного товара.</p>
                     <p class="product-card__price">Цена: 1500 руб.</p>
-                    <button class="button button--primary product-card__button" type="button" data-product="Товар 2">
-                        Заказать
-                    </button>
+                    <div class="product-card__actions">
+                        <button class="button button--primary product-card__button" type="button" data-product="Товар 2">
+                            Заказать
+                        </button>
+                        <button class="button button--secondary product-card__favorite" type="button" data-id="2" aria-pressed="false">
+                            ♡ В избранное
+                        </button>
+                    </div>
                 </article>
                 <article class="product-card">
                     <h3 class="product-card__title">Товар 3</h3>
                     <p class="product-card__description">Краткое описание учебного товара.</p>
                     <p class="product-card__price">Цена: 2000 руб.</p>
-                    <button class="button button--primary product-card__button" type="button" data-product="Товар 3">
-                        Заказать
-                    </button>
+                    <div class="product-card__actions">
+                        <button class="button button--primary product-card__button" type="button" data-product="Товар 3">
+                            Заказать
+                        </button>
+                        <button class="button button--secondary product-card__favorite" type="button" data-id="3" aria-pressed="false">
+                            ♡ В избранное
+                        </button>
+                    </div>
                 </article>
             </div>
         </section>
@@ -88,6 +129,7 @@
     <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
         <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
         <form class="order-form" id="order-form" action="#" method="post" novalidate>
+            <input type="hidden" id="selected-product" name="product">
             <div class="order-form__field">
                 <label class="order-form__label" for="order-name">Имя</label>
                 <input class="order-form__input" id="order-name" name="name" type="text" required>
@@ -126,6 +168,8 @@
             </div>
         </form>
     </dialog>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
 
     <script src="js/main.js"></script>
 </body>
