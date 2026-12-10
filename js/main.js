@@ -1,65 +1,283 @@
-// Получаем модальное окно по id.
-const orderDialog = document.getElementById('order-dialog');
-// Получаем все кнопки заказа в карточках товаров.
-const orderButtons = document.querySelectorAll('.product-card__button');
-// Получаем кнопку закрытия модального окна.
-const closeDialogButton = document.getElementById('close-order-dialog');
-// Получаем скрытое поле, в которое будет записан выбранный товар.
-const selectedProductInput = document.getElementById('selected-product');
+/* ===============================
+   РҐСЂР°РЅРёР»РёС‰Рµ (localStorage СЃ Р·Р°С‰РёС‚РѕР№ РѕС‚ РѕС€РёР±РѕРє)
+   =============================== */
+const STORAGE_THEME = 'shop-theme';
+const STORAGE_FAVORITES = 'shop-favorites';
 
-// Перебираем все кнопки «Заказать».
-orderButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-        // Получаем название товара из data-атрибута.
-        const productName = button.dataset.product;
-        // Записываем название товара в скрытое поле формы.
-        selectedProductInput.value = productName;
-        // Открываем модальное окно.
-        orderDialog.showModal();
+function readStorage(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch (error) {
+        return null;
+    }
+}
+
+function writeStorage(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch (error) {
+        // РҐСЂР°РЅРёР»РёС‰Рµ РЅРµРґРѕСЃС‚СѓРїРЅРѕ вЂ” РїСЂРѕСЃС‚Рѕ СЂР°Р±РѕС‚Р°РµРј Р±РµР· СЃРѕС…СЂР°РЅРµРЅРёСЏ.
+    }
+}
+
+/* ===============================
+   1. РЎРјРµРЅР° С‚РµРјС‹ (СЃРІРµС‚Р»Р°СЏ / С‚С‘РјРЅР°СЏ)
+   =============================== */
+const themeToggle = document.getElementById('theme-toggle');
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeToggle) {
+        // РќР° РєРЅРѕРїРєРµ РїРѕРєР°Р·С‹РІР°РµРј РґРµР№СЃС‚РІРёРµ, РєРѕС‚РѕСЂРѕРµ РїСЂРѕРёР·РѕР№РґС‘С‚ РїРѕ РєР»РёРєСѓ.
+        themeToggle.textContent = theme === 'dark' ? 'вЂпёЏ РЎРІРµС‚Р»Р°СЏ С‚РµРјР°' : 'рџЊ™ РўС‘РјРЅР°СЏ С‚РµРјР°';
+    }
+}
+
+function getCurrentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+}
+
+// РЎРёРЅС…СЂРѕРЅРёР·РёСЂСѓРµРј С‚РµРєСЃС‚ РєРЅРѕРїРєРё СЃ С‚РµРјРѕР№, РІС‹СЃС‚Р°РІР»РµРЅРЅРѕР№ РІ <head>.
+applyTheme(getCurrentTheme());
+
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        const nextTheme = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        writeStorage(STORAGE_THEME, nextTheme);
     });
-});
+}
 
-// Закрываем модальное окно по кнопке «Закрыть».
-closeDialogButton.addEventListener('click', () => {
-    orderDialog.close();
-});
+/* ===============================
+   2. РљРЅРѕРїРєР° В«РќР°РІРµСЂС…В»
+   =============================== */
+const backToTopButton = document.getElementById('back-to-top');
 
-// Получаем форму заявки.
-const orderForm = document.getElementById('order-form');
-// Получаем сообщение об успешной отправке.
-const successMessage = document.getElementById('success-message');
+if (backToTopButton) {
+    // РџРѕРєР°Р·С‹РІР°РµРј РєРЅРѕРїРєСѓ, РєРѕРіРґР° СЃС‚СЂР°РЅРёС†Р° РїСЂРѕРєСЂСѓС‡РµРЅР° Р±РѕР»СЊС€Рµ С‡РµРј РЅР° 300px.
+    const toggleBackToTop = () => {
+        backToTopButton.classList.toggle('back-to-top--visible', window.scrollY > 300);
+    };
 
-// Обрабатываем отправку формы.
-orderForm.addEventListener('submit', (event) => {
-    // Отменяем стандартную отправку формы,
-    // потому что backend пока не подключён.
-    event.preventDefault();
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
 
-    // Сбрасываем предыдущие признаки ошибок.
-    const formElements = Array.from(orderForm.elements);
-    formElements.forEach((element) => {
-        if (element.willValidate) {
-            element.removeAttribute('aria-invalid');
-        }
+    backToTopButton.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+
+/* ===============================
+   3. РР·Р±СЂР°РЅРЅРѕРµ
+   =============================== */
+function getFavorites() {
+    try {
+        const parsed = JSON.parse(readStorage(STORAGE_FAVORITES));
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveFavorites(favorites) {
+    writeStorage(STORAGE_FAVORITES, JSON.stringify(favorites));
+}
+
+// РћР±РЅРѕРІР»СЏРµРј РІРёРґ РІСЃРµС… РєРЅРѕРїРѕРє В«РР·Р±СЂР°РЅРЅРѕРµВ» Рё СЃС‡С‘С‚С‡РёРє РІ С€Р°РїРєРµ.
+function renderFavorites() {
+    const favorites = getFavorites();
+
+    document.querySelectorAll('.product-card__favorite').forEach((button) => {
+        const isFavorite = favorites.includes(button.dataset.id);
+        button.setAttribute('aria-pressed', String(isFavorite));
+        button.textContent = isFavorite ? 'в™Ґ Р’ РёР·Р±СЂР°РЅРЅРѕРј' : 'в™Ў Р’ РёР·Р±СЂР°РЅРЅРѕРµ';
     });
 
-    // Проверяем встроенные HTML-ограничения формы.
-    if (!orderForm.checkValidity()) {
-        formElements.forEach((element) => {
-            if (element.willValidate && !element.checkValidity()) {
-                element.setAttribute('aria-invalid', 'true');
-            }
-        });
+    document.querySelectorAll('[data-favorites-count]').forEach((counter) => {
+        counter.textContent = favorites.length;
+    });
+}
 
-        // Показываем стандартные сообщения браузера.
-        orderForm.reportValidity();
+// РћРґРёРЅ РѕР±СЂР°Р±РѕС‚С‡РёРє РЅР° РІРµСЃСЊ РґРѕРєСѓРјРµРЅС‚ (РґРµР»РµРіРёСЂРѕРІР°РЅРёРµ СЃРѕР±С‹С‚РёР№).
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('.product-card__favorite');
+    if (!button) {
         return;
     }
 
-    // Показываем сообщение об успешной отправке.
-    successMessage.hidden = false;
-    // Очищаем форму.
-    orderForm.reset();
-    // Закрываем модальное окно.
-    orderDialog.close();
+    const id = button.dataset.id;
+    const favorites = getFavorites();
+    const index = favorites.indexOf(id);
+
+    if (index === -1) {
+        favorites.push(id);
+    } else {
+        favorites.splice(index, 1);
+    }
+
+    saveFavorites(favorites);
+    renderFavorites();
+    // Р•СЃР»Рё РІРєР»СЋС‡С‘РЅ С„РёР»СЊС‚СЂ В«РўРѕР»СЊРєРѕ РёР·Р±СЂР°РЅРЅРѕРµВ» вЂ” РїРµСЂРµСЃС‡РёС‚С‹РІР°РµРј СЃРїРёСЃРѕРє.
+    applyFilters();
 });
+
+/* ===============================
+   4. Р¤РёР»СЊС‚СЂС‹ РєР°С‚Р°Р»РѕРіР°
+   =============================== */
+const filtersForm = document.querySelector('.filters-form');
+const catalogCards = Array.from(document.querySelectorAll('.catalog-products .product-card'));
+const catalogCount = document.getElementById('catalog-count');
+const catalogEmpty = document.getElementById('catalog-empty');
+
+function applyFilters() {
+    if (!filtersForm) {
+        return;
+    }
+
+    // Р’С‹Р±СЂР°РЅРЅС‹Рµ РєР°С‚РµРіРѕСЂРёРё (РєСЂРѕРјРµ В«Р’СЃРµ С‚РѕРІР°СЂС‹В»).
+    const selectedCategories = Array.from(
+        filtersForm.querySelectorAll('input[name="category"]:checked')
+    )
+        .map((input) => input.value)
+        .filter((value) => value !== 'all');
+
+    // Р¦РµРЅР°: РїСѓСЃС‚РѕРµ РїРѕР»Рµ РѕР·РЅР°С‡Р°РµС‚ В«Р±РµР· РѕРіСЂР°РЅРёС‡РµРЅРёСЏВ».
+    const priceFrom = parseFloat(filtersForm.elements['price-from'].value);
+    const priceTo = parseFloat(filtersForm.elements['price-to'].value);
+
+    const onlyFavorites = filtersForm.elements['favorites'].checked;
+    const favorites = getFavorites();
+
+    let visibleCount = 0;
+
+    catalogCards.forEach((card) => {
+        const categories = card.dataset.category.split(' ');
+        const price = Number(card.dataset.price);
+
+        const matchCategory =
+            selectedCategories.length === 0 ||
+            categories.some((category) => selectedCategories.includes(category));
+        const matchPriceFrom = Number.isNaN(priceFrom) || price >= priceFrom;
+        const matchPriceTo = Number.isNaN(priceTo) || price <= priceTo;
+        const matchFavorite = !onlyFavorites || favorites.includes(card.dataset.id);
+
+        const isVisible = matchCategory && matchPriceFrom && matchPriceTo && matchFavorite;
+        card.hidden = !isVisible;
+
+        if (isVisible) {
+            visibleCount += 1;
+        }
+    });
+
+    if (catalogCount) {
+        catalogCount.textContent = 'РќР°Р№РґРµРЅРѕ С‚РѕРІР°СЂРѕРІ: ' + visibleCount;
+    }
+    if (catalogEmpty) {
+        catalogEmpty.hidden = visibleCount !== 0;
+    }
+}
+
+if (filtersForm) {
+    const allCheckbox = filtersForm.querySelector('input[name="category"][value="all"]');
+    const categoryCheckboxes = Array.from(
+        filtersForm.querySelectorAll('input[name="category"]:not([value="all"])')
+    );
+
+    // В«Р’СЃРµ С‚РѕРІР°СЂС‹В» РІР·Р°РёРјРѕРёСЃРєР»СЋС‡Р°РµС‚ РѕСЃС‚Р°Р»СЊРЅС‹Рµ РєР°С‚РµРіРѕСЂРёРё.
+    filtersForm.querySelectorAll('input[name="category"]').forEach((checkbox) => {
+        checkbox.addEventListener('change', () => {
+            if (checkbox === allCheckbox && checkbox.checked) {
+                categoryCheckboxes.forEach((item) => {
+                    item.checked = false;
+                });
+            } else if (checkbox !== allCheckbox && checkbox.checked) {
+                allCheckbox.checked = false;
+            }
+
+            // Р•СЃР»Рё РЅРёС‡РµРіРѕ РЅРµ РІС‹Р±СЂР°РЅРѕ вЂ” РІРѕР·РІСЂР°С‰Р°РµРј В«Р’СЃРµ С‚РѕРІР°СЂС‹В».
+            if (!categoryCheckboxes.some((item) => item.checked)) {
+                allCheckbox.checked = true;
+            }
+        });
+    });
+
+    filtersForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        applyFilters();
+    });
+
+    // РџРѕСЃР»Рµ СЃР±СЂРѕСЃР° С„РѕСЂРјС‹ РїРѕРєР°Р·С‹РІР°РµРј РІСЃРµ С‚РѕРІР°СЂС‹.
+    filtersForm.addEventListener('reset', () => {
+        setTimeout(applyFilters, 0);
+    });
+
+    // РЎСЃС‹Р»РєР° В«РР·Р±СЂР°РЅРЅРѕРµВ» РёР· С€Р°РїРєРё РѕС‚РєСЂС‹РІР°РµС‚ РєР°С‚Р°Р»РѕРі СЃ РІРєР»СЋС‡С‘РЅРЅС‹Рј С„РёР»СЊС‚СЂРѕРј.
+    if (new URLSearchParams(window.location.search).get('favorites') === '1') {
+        filtersForm.elements['favorites'].checked = true;
+    }
+
+    applyFilters();
+}
+
+renderFavorites();
+
+/* ===============================
+   5. РњРѕРґР°Р»СЊРЅРѕРµ РѕРєРЅРѕ Р·Р°СЏРІРєРё
+   =============================== */
+const orderDialog = document.getElementById('order-dialog');
+const orderButtons = document.querySelectorAll('.product-card__button');
+const closeDialogButton = document.getElementById('close-order-dialog');
+const selectedProductInput = document.getElementById('selected-product');
+const orderForm = document.getElementById('order-form');
+const successMessage = document.getElementById('success-message');
+
+if (orderDialog) {
+    orderButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            // Р—Р°РїРёСЃС‹РІР°РµРј РЅР°Р·РІР°РЅРёРµ С‚РѕРІР°СЂР° РІ СЃРєСЂС‹С‚РѕРµ РїРѕР»Рµ С„РѕСЂРјС‹.
+            if (selectedProductInput) {
+                selectedProductInput.value = button.dataset.product;
+            }
+            orderDialog.showModal();
+        });
+    });
+
+    if (closeDialogButton) {
+        closeDialogButton.addEventListener('click', () => {
+            orderDialog.close();
+        });
+    }
+}
+
+if (orderForm) {
+    orderForm.addEventListener('submit', (event) => {
+        // Backend РїРѕРєР° РЅРµ РїРѕРґРєР»СЋС‡С‘РЅ, РїРѕСЌС‚РѕРјСѓ РѕС‚РјРµРЅСЏРµРј СЃС‚Р°РЅРґР°СЂС‚РЅСѓСЋ РѕС‚РїСЂР°РІРєСѓ.
+        event.preventDefault();
+
+        // РЎР±СЂР°СЃС‹РІР°РµРј РїСЂРµРґС‹РґСѓС‰РёРµ РїСЂРёР·РЅР°РєРё РѕС€РёР±РѕРє.
+        const formElements = Array.from(orderForm.elements);
+        formElements.forEach((element) => {
+            if (element.willValidate) {
+                element.removeAttribute('aria-invalid');
+            }
+        });
+
+        // РџСЂРѕРІРµСЂСЏРµРј РІСЃС‚СЂРѕРµРЅРЅС‹Рµ HTML-РѕРіСЂР°РЅРёС‡РµРЅРёСЏ С„РѕСЂРјС‹.
+        if (!orderForm.checkValidity()) {
+            formElements.forEach((element) => {
+                if (element.willValidate && !element.checkValidity()) {
+                    element.setAttribute('aria-invalid', 'true');
+                }
+            });
+
+            orderForm.reportValidity();
+            return;
+        }
+
+        if (successMessage) {
+            successMessage.hidden = false;
+        }
+        orderForm.reset();
+        orderDialog.close();
+    });
+}
