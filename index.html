@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Учебный интернет-магазин, созданный в рамках практических занятий.">
-    <title>Главная — Учебный интернет-магазин</title>
+    <meta name="description" content="Магазин мебели в Москве: диваны, кресла, столы, кровати и системы хранения из натуральных материалов.">
+    <title>Лён & Дуб — мебель для спокойного дома в Москве</title>
     <script>
         // Выставляем тему до отрисовки страницы, чтобы не было «мигания».
         (function () {
@@ -19,138 +19,237 @@
             } catch (e) {}
         })();
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="site-header">
         <div class="site-header__inner">
-            <div class="site-header__top">
-                <a class="site-header__logo" href="index.html">ShopProject</a>
-                <div class="site-header__actions">
-                    <a class="button button--secondary favorites-link" href="catalog.html?favorites=1">
-                        ♥ Избранное <span class="favorites-count" data-favorites-count>0</span>
-                    </a>
-                    <button class="button button--secondary" type="button" id="theme-toggle">🌙 Тёмная тема</button>
-                </div>
-            </div>
+            <a class="site-header__logo" href="index.html">Лён <span>&amp;</span> Дуб</a>
             <nav class="site-nav" aria-label="Основная навигация">
                 <ul class="site-nav__list">
                     <li class="site-nav__item">
-                        <a class="site-nav__link site-nav__link--active" href="index.html">Главная</a>
+                        <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
                     </li>
                     <li class="site-nav__item">
                         <a class="site-nav__link" href="catalog.html">Каталог</a>
                     </li>
                     <li class="site-nav__item">
-                        <a class="site-nav__link" href="contacts.html">Контакты</a>
-                    </li>
-                    <li class="site-nav__item">
                         <a class="site-nav__link" href="#advantages">Преимущества</a>
                     </li>
                     <li class="site-nav__item">
-                        <a class="site-nav__link" href="#popular">Популярные товары</a>
-                    </li>
-                    <li class="site-nav__item">
-                        <a class="site-nav__link" href="#contacts">Обратная связь</a>
+                        <a class="site-nav__link" href="contacts.html">Контакты</a>
                     </li>
                 </ul>
             </nav>
+            <div class="site-header__actions">
+                <a class="button button--secondary button--small favorites-link" href="catalog.html?favorites=1">
+                    ♥ Избранное <span class="favorites-count" data-favorites-count>0</span>
+                </a>
+                <button class="button button--secondary button--small" type="button" id="theme-toggle">🌙 Тёмная</button>
+            </div>
         </div>
     </header>
 
     <main>
-        <p class="success-message" id="success-message" role="status" hidden>
-            Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.
-        </p>
-
         <section class="hero">
-            <h1>Добро пожаловать в учебный интернет-магазин</h1>
-            <p>Здесь вы можете ознакомиться с каталогом товаров и оформить заказ через форму.</p>
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <p class="eyebrow">Мебель для дома · Москва</p>
+                    <h1>Мебель, в которой хочется оставаться дома</h1>
+                    <p class="hero__text">Мы создаём и подбираем мебель из натурального дерева и качественных тканей: спокойную, удобную и долговечную. Приезжайте в наш шоурум в центре Москвы или выберите модель онлайн.</p>
+                    <div class="hero__actions">
+                        <a class="button button--primary" href="catalog.html">Смотреть каталог</a>
+                        <a class="button button--secondary" href="contacts.html">Как нас найти</a>
+                    </div>
+                    <ul class="hero__facts">
+                        <li><strong>12 лет</strong><span>на рынке мебели</span></li>
+                        <li><strong>5 лет</strong><span>гарантии на изделия</span></li>
+                        <li><strong>3–7 дней</strong><span>доставка по Москве</span></li>
+                    </ul>
+                </div>
+                <img class="hero__image" src="images/hero.jpg" onerror="this.onerror=null;this.src='images/hero.svg'" alt="Светлая гостиная с зелёным диваном, торшером и растением" width="720" height="600">
+            </div>
         </section>
 
         <section class="section" id="advantages">
-            <h2>Преимущества проекта</h2>
-            <p>Мы используем современные подходы к разработке: семантическую разметку, Flexbox, CSS Grid и методологию БЭМ.</p>
+            <div class="container">
+                <p class="eyebrow">Почему выбирают нас</p>
+                <h2>Преимущества «Лён &amp; Дуб»</h2>
+                <p class="section__lead">Мы делаем и подбираем мебель так, чтобы она служила десятилетиями и оставалась красивой без лишних украшений. В основе каждого изделия — натуральные материалы, аккуратная работа мастеров и понятные формы, которые легко вписываются в любой интерьер: от скандинавской классики до современного минимализма.</p>
+                <p class="section__lead">Покупка мебели — это не только выбор модели, но и забота о том, как она приедет, как будет собрана и что делать, если что-то пойдёт не так. Поэтому мы сопровождаем клиента на каждом этапе: консультируем в шоуруме, помогаем с замерами, доставляем, собираем и остаёмся на связи после покупки.</p>
+                <div class="features">
+                <article class="feature">
+                    <span class="feature__number">01</span>
+                    <h3 class="feature__title">Натуральные материалы</h3>
+                    <p class="feature__text">Массив дуба, ясеня и бука, шпон премиум-класса, экологичные масла и воски без резкого запаха. Для обивки мы используем плотный велюр, лён и букле: они приятны на ощупь и не теряют форму со временем. Каждую партию материалов проверяем на соответствие стандартам качества.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature__number">02</span>
+                    <h3 class="feature__title">Собственное производство</h3>
+                    <p class="feature__text">Основные модели изготавливаются в нашей мастерской в Подмосковье, поэтому мы контролируем каждый этап — от выбора заготовки до финальной шлифовки. Так мы предлагаем честные цены без наценок посредников и можем сделать мебель под нестандартные размеры.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature__number">03</span>
+                    <h3 class="feature__title">Доставка и сборка</h3>
+                    <p class="feature__text">Доставляем по Москве и Московской области в течение 3–7 дней, поднимаем на этаж и собираем на месте. Мастера работают аккуратно: защищают пол и стены, а после сборки забирают упаковку и убирают за собой, чтобы вам не пришлось ни о чём беспокоиться.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature__number">04</span>
+                    <h3 class="feature__title">Гарантия 5 лет</h3>
+                    <p class="feature__text">На каркасы и механизмы действует гарантия до пяти лет. Если по вине производителя появится дефект, мы бесплатно отремонтируем или заменим изделие. Сервисная служба отвечает на обращения в течение одного рабочего дня и выезжает к клиенту при необходимости.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature__number">05</span>
+                    <h3 class="feature__title">Помощь дизайнера</h3>
+                    <p class="feature__text">Бесплатная консультация по подбору мебели: учтём планировку, освещение, цвет стен и ваши привычки. Подготовим подборку моделей и подскажем, как сочетать предметы между собой, чтобы пространство выглядело цельным, светлым и спокойным.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature__number">06</span>
+                    <h3 class="feature__title">Удобная оплата</h3>
+                    <p class="feature__text">Принимаем оплату картой, наличными и банковским переводом. Для крупных покупок доступна рассрочка без переплаты на срок до 12 месяцев. Все условия фиксируются в договоре, никаких скрытых платежей и неожиданных доплат при получении заказа.</p>
+                </article>
+                </div>
+            </div>
         </section>
 
-        <section class="section" id="popular">
-            <h2>Популярные товары</h2>
-            <div class="products-grid">
-                <article class="product-card">
-                    <h3 class="product-card__title">Товар 1</h3>
-                    <p class="product-card__description">Краткое описание учебного товара.</p>
-                    <p class="product-card__price">Цена: 1000 руб.</p>
-                    <div class="product-card__actions">
-                        <button class="button button--primary product-card__button" type="button" data-product="Товар 1">
-                            Заказать
-                        </button>
-                        <button class="button button--secondary product-card__favorite" type="button" data-id="1" aria-pressed="false">
-                            ♡ В избранное
-                        </button>
+        <section class="section section--surface" id="popular">
+            <div class="container">
+                <div class="section__head">
+                    <div>
+                        <p class="eyebrow">Выбор покупателей</p>
+                        <h2>Популярные товары</h2>
                     </div>
-                </article>
-                <article class="product-card">
-                    <h3 class="product-card__title">Товар 2</h3>
-                    <p class="product-card__description">Краткое описание учебного товара.</p>
-                    <p class="product-card__price">Цена: 1500 руб.</p>
-                    <div class="product-card__actions">
-                        <button class="button button--primary product-card__button" type="button" data-product="Товар 2">
-                            Заказать
-                        </button>
-                        <button class="button button--secondary product-card__favorite" type="button" data-id="2" aria-pressed="false">
-                            ♡ В избранное
-                        </button>
+                    <a class="button button--secondary" href="catalog.html">Весь каталог</a>
+                </div>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-card__media">
+                            <img class="product-card__image" src="images/sofa-nord.jpg" onerror="this.onerror=null;this.src='images/sofa-nord.svg'" alt="Диван «Норд» в обивке из зелёного велюра" width="600" height="450" loading="lazy">
+                            <span class="product-card__badge">Хит продаж</span>
+                            <button class="product-card__favorite" type="button" data-id="1" aria-pressed="false" aria-label="Добавить в избранное">♡</button>
+                        </div>
+                        <div class="product-card__body">
+                            <p class="product-card__category">Диваны</p>
+                            <h3 class="product-card__title">Диван «Норд»</h3>
+                            <p class="product-card__description">Трёхместный диван в обивке из мягкого велюра. Глубокая посадка, съёмные чехлы и каркас из берёзы.</p>
+                            <div class="product-card__footer">
+                                <p class="product-card__price">64&nbsp;900&nbsp;₽</p>
+                                <button class="button button--primary button--small" type="button" data-product="Диван «Норд»">Заказать</button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="product-card">
+                        <div class="product-card__media">
+                            <img class="product-card__image" src="images/armchair-bergen.jpg" onerror="this.onerror=null;this.src='images/armchair-bergen.svg'" alt="Кресло «Берген» с высокой спинкой бежевого цвета" width="600" height="450" loading="lazy">
+                            <span class="product-card__badge">Новинка</span>
+                            <button class="product-card__favorite" type="button" data-id="2" aria-pressed="false" aria-label="Добавить в избранное">♡</button>
+                        </div>
+                        <div class="product-card__body">
+                            <p class="product-card__category">Кресла</p>
+                            <h3 class="product-card__title">Кресло «Берген»</h3>
+                            <p class="product-card__description">Уютное кресло с высокой спинкой и обивкой из фактурного букле. Подходит для чтения и отдыха.</p>
+                            <div class="product-card__footer">
+                                <p class="product-card__price">24&nbsp;900&nbsp;₽</p>
+                                <button class="button button--primary button--small" type="button" data-product="Кресло «Берген»">Заказать</button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="product-card">
+                        <div class="product-card__media">
+                            <img class="product-card__image" src="images/bed-scandi.jpg" onerror="this.onerror=null;this.src='images/bed-scandi.svg'" alt="Кровать «Сканди» с мягким изголовьем" width="600" height="450" loading="lazy">
+                            <span class="product-card__badge">Хит продаж</span>
+                            <button class="product-card__favorite" type="button" data-id="4" aria-pressed="false" aria-label="Добавить в избранное">♡</button>
+                        </div>
+                        <div class="product-card__body">
+                            <p class="product-card__category">Кровати</p>
+                            <h3 class="product-card__title">Кровать «Сканди»</h3>
+                            <p class="product-card__description">Кровать 160×200 см с мягким изголовьем и каркасом из бука. Ортопедическое основание в комплекте.</p>
+                            <div class="product-card__footer">
+                                <p class="product-card__price">52&nbsp;000&nbsp;₽</p>
+                                <button class="button button--primary button--small" type="button" data-product="Кровать «Сканди»">Заказать</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="cta">
+                    <div class="cta__content">
+                        <h2>Приглашаем в наш шоурум</h2>
+                        <p>Посмотрите образцы тканей и дерева, почувствуйте посадку на диванах и креслах и получите бесплатную консультацию дизайнера. Мы находимся по адресу г. Москва, ул. Пятницкая, д. 42, стр. 1. Ежедневно с 10:00 до 21:00.</p>
                     </div>
-                </article>
-                <article class="product-card">
-                    <h3 class="product-card__title">Товар 3</h3>
-                    <p class="product-card__description">Краткое описание учебного товара.</p>
-                    <p class="product-card__price">Цена: 2000 руб.</p>
-                    <div class="product-card__actions">
-                        <button class="button button--primary product-card__button" type="button" data-product="Товар 3">
-                            Заказать
-                        </button>
-                        <button class="button button--secondary product-card__favorite" type="button" data-id="3" aria-pressed="false">
-                            ♡ В избранное
-                        </button>
+                    <div class="cta__actions">
+                        <button class="button button--primary" type="button" data-product="Консультация дизайнера">Оставить заявку</button>
+                        <a class="button button--secondary" href="contacts.html">Контакты</a>
                     </div>
-                </article>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer" id="contacts">
-        <div class="site-header__inner">
-            <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-            <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__grid">
+                <div class="site-footer__col">
+                    <a class="site-footer__logo" href="index.html">Лён &amp; Дуб</a>
+                    <p class="site-footer__text">Мебель для спокойного дома: натуральные материалы, продуманные формы и аккуратная работа мастеров.</p>
+                </div>
+                <div class="site-footer__col">
+                    <h2 class="site-footer__title">Навигация</h2>
+                    <ul class="site-footer__list">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="#advantages">Преимущества</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="site-footer__col">
+                    <h2 class="site-footer__title">Контакты</h2>
+                    <ul class="site-footer__list">
+                        <li><a href="tel:+74952874316">+7 (495) 287-43-16</a></li>
+                        <li><a href="mailto:info@lenidub.ru">info@lenidub.ru</a></li>
+                        <li>г. Москва, ул. Пятницкая, д. 42, стр. 1</li>
+                        <li>Ежедневно с 10:00 до 21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="site-footer__copy">&copy; 2026 Лён &amp; Дуб. Все права защищены.</p>
         </div>
     </footer>
 
     <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-        <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
+        <h2 class="order-dialog__title" id="order-dialog-title">Оставить заявку</h2>
+        <p class="order-dialog__product" id="order-product-line" hidden>Вы выбрали: <strong id="order-product-name"></strong></p>
         <form class="order-form" id="order-form" action="#" method="post" novalidate>
             <input type="hidden" id="selected-product" name="product">
             <div class="order-form__field">
                 <label class="order-form__label" for="order-name">Имя</label>
-                <input class="order-form__input" id="order-name" name="name" type="text" required>
+                <input class="order-form__input" id="order-name" name="name" type="text" autocomplete="name" required>
             </div>
             <div class="order-form__field">
                 <label class="order-form__label" for="order-email">E-mail</label>
-                <input class="order-form__input" id="order-email" name="email" type="email" required>
+                <input class="order-form__input" id="order-email" name="email" type="email" autocomplete="email" required>
             </div>
             <div class="order-form__field">
                 <label class="order-form__label" for="order-phone">Телефон</label>
-                <input class="order-form__input" id="order-phone" name="phone" type="tel" required>
+                <input class="order-form__input" id="order-phone" name="phone" type="tel" autocomplete="tel" required>
             </div>
             <div class="order-form__field">
-                <label class="order-form__label" for="order-date">Дата</label>
+                <label class="order-form__label" for="order-date">Удобная дата для связи</label>
                 <input class="order-form__input" id="order-date" name="date" type="date" required>
             </div>
             <div class="order-form__field">
-                <label class="order-form__label" for="order-theme">Тема</label>
+                <label class="order-form__label" for="order-theme">Тема обращения</label>
                 <select class="order-form__input" id="order-theme" name="theme">
-                    <option value="question">Вопрос по товару</option>
                     <option value="order">Оформление заказа</option>
+                    <option value="question">Вопрос по товару</option>
+                    <option value="consultation">Консультация дизайнера</option>
                 </select>
             </div>
             <div class="order-form__field">
@@ -159,7 +258,7 @@
             </div>
             <div class="order-form__field">
                 <label class="order-form__label">
-                    <input type="checkbox" name="agreement" required> Согласие на обработку данных
+                    <input class="order-form__input" type="checkbox" name="agreement" required> Согласен на обработку персональных данных
                 </label>
             </div>
             <div class="order-form__actions">
@@ -168,6 +267,10 @@
             </div>
         </form>
     </dialog>
+
+    <p class="success-message" id="success-message" role="status" hidden>
+        Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.
+    </p>
 
     <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
 
