@@ -25,19 +25,23 @@ function writeStorage(key, value) {
    =============================== */
 const themeToggle = document.getElementById('theme-toggle');
 
-function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    if (themeToggle) {
-        // На кнопке показываем действие, которое произойдёт по клику.
-        themeToggle.textContent = theme === 'dark' ? '☀️ Светлая тема' : '🌙 Тёмная тема';
-    }
-}
-
 function getCurrentTheme() {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 
-// Синхронизируем текст кнопки с темой, выставленной в <head>.
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeToggle) {
+        // На кнопке показываем действие, которое произойдёт по клику.
+        themeToggle.textContent = theme === 'dark' ? '☀️ Светлая' : '🌙 Тёмная';
+        themeToggle.setAttribute(
+            'aria-label',
+            theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'
+        );
+    }
+}
+
+// Синхронизируем кнопку с темой, выставленной в <head>.
 applyTheme(getCurrentTheme());
 
 if (themeToggle) {
@@ -83,14 +87,18 @@ function saveFavorites(favorites) {
     writeStorage(STORAGE_FAVORITES, JSON.stringify(favorites));
 }
 
-// Обновляем вид всех кнопок «Избранное» и счётчик в шапке.
+// Обновляем вид всех кнопок-сердечек и счётчик в шапке.
 function renderFavorites() {
     const favorites = getFavorites();
 
     document.querySelectorAll('.product-card__favorite').forEach((button) => {
         const isFavorite = favorites.includes(button.dataset.id);
         button.setAttribute('aria-pressed', String(isFavorite));
-        button.textContent = isFavorite ? '♥ В избранном' : '♡ В избранное';
+        button.setAttribute(
+            'aria-label',
+            isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'
+        );
+        button.textContent = isFavorite ? '♥' : '♡';
     });
 
     document.querySelectorAll('[data-favorites-count]').forEach((counter) => {
@@ -128,6 +136,18 @@ const filtersForm = document.querySelector('.filters-form');
 const catalogCards = Array.from(document.querySelectorAll('.catalog-products .product-card'));
 const catalogCount = document.getElementById('catalog-count');
 const catalogEmpty = document.getElementById('catalog-empty');
+
+function pluralizeProducts(count) {
+    const mod10 = count % 10;
+    const mod100 = count % 100;
+    if (mod10 === 1 && mod100 !== 11) {
+        return 'товар';
+    }
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+        return 'товара';
+    }
+    return 'товаров';
+}
 
 function applyFilters() {
     if (!filtersForm) {
@@ -170,7 +190,7 @@ function applyFilters() {
     });
 
     if (catalogCount) {
-        catalogCount.textContent = 'Найдено товаров: ' + visibleCount;
+        catalogCount.textContent = 'Найдено: ' + visibleCount + ' ' + pluralizeProducts(visibleCount);
     }
     if (catalogEmpty) {
         catalogEmpty.hidden = visibleCount !== 0;
@@ -225,18 +245,42 @@ renderFavorites();
    5. Модальное окно заявки
    =============================== */
 const orderDialog = document.getElementById('order-dialog');
-const orderButtons = document.querySelectorAll('.product-card__button');
+const orderButtons = document.querySelectorAll('[data-product]');
 const closeDialogButton = document.getElementById('close-order-dialog');
 const selectedProductInput = document.getElementById('selected-product');
+const selectedProductName = document.getElementById('order-product-name');
+const selectedProductLine = document.getElementById('order-product-line');
 const orderForm = document.getElementById('order-form');
 const successMessage = document.getElementById('success-message');
+
+let successTimer;
+
+function showSuccessMessage() {
+    if (!successMessage) {
+        return;
+    }
+    successMessage.hidden = false;
+    clearTimeout(successTimer);
+    // Уведомление исчезает само через 6 секунд.
+    successTimer = setTimeout(() => {
+        successMessage.hidden = true;
+    }, 6000);
+}
 
 if (orderDialog) {
     orderButtons.forEach((button) => {
         button.addEventListener('click', () => {
-            // Записываем название товара в скрытое поле формы.
+            const productName = button.dataset.product;
+
+            // Запоминаем выбранный товар в скрытом поле и показываем его в окне.
             if (selectedProductInput) {
-                selectedProductInput.value = button.dataset.product;
+                selectedProductInput.value = productName;
+            }
+            if (selectedProductName) {
+                selectedProductName.textContent = productName;
+            }
+            if (selectedProductLine) {
+                selectedProductLine.hidden = !productName;
             }
             orderDialog.showModal();
         });
@@ -247,6 +291,13 @@ if (orderDialog) {
             orderDialog.close();
         });
     }
+
+    // Клик по затемнённому фону тоже закрывает окно.
+    orderDialog.addEventListener('click', (event) => {
+        if (event.target === orderDialog) {
+            orderDialog.close();
+        }
+    });
 }
 
 if (orderForm) {
@@ -274,10 +325,8 @@ if (orderForm) {
             return;
         }
 
-        if (successMessage) {
-            successMessage.hidden = false;
-        }
         orderForm.reset();
         orderDialog.close();
+        showSuccessMessage();
     });
 }
