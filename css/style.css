@@ -1,7 +1,8 @@
-﻿/* ===============================
+/* ===============================
    1. Переменные проекта
    =============================== */
 :root {
+    color-scheme: light;
     --color-bg: #ffffff;
     --color-text: #222222;
     --color-muted: #666666;
@@ -25,6 +26,22 @@
     --container-width: 1100px;
 }
 
+/* Тёмная тема: переопределяем только переменные */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-bg: #121417;
+    --color-text: #e8e8e8;
+    --color-muted: #a3a9b1;
+    --color-primary: #3a86e8;
+    --color-primary-dark: #2a6cc4;
+    --color-border: #3a3f47;
+    --color-surface: #1c1f24;
+    --color-surface-accent: #1b2a3f;
+    --color-danger: #ff6b81;
+    --color-success: #4cc26a;
+    --color-success-bg: #12281a;
+}
+
 /* ===============================
    2. Базовые стили
    =============================== */
@@ -38,6 +55,7 @@ body {
     line-height: 1.5;
     color: var(--color-text);
     background-color: var(--color-bg);
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 header,
@@ -61,6 +79,21 @@ footer {
     max-width: var(--container-width);
     margin: 0 auto;
     padding: var(--space-lg);
+}
+
+.site-header__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.site-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
 }
 
 .site-header__logo {
@@ -188,6 +221,11 @@ footer {
         border-color: var(--color-primary);
     }
 
+    /* display:flex перебивает атрибут hidden, поэтому прописываем явно */
+    .product-card[hidden] {
+        display: none;
+    }
+
 .product-card__title {
     margin: 0;
     color: var(--color-text);
@@ -203,9 +241,17 @@ footer {
     font-weight: 700;
 }
 
-.product-card__button {
+.product-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
     margin-top: auto;
-    align-self: flex-start;
+}
+
+/* Кнопка «Избранное» в активном состоянии */
+.product-card__favorite[aria-pressed="true"] {
+    color: var(--color-white);
+    background-color: var(--color-primary);
 }
 
 /* ===============================
@@ -216,6 +262,8 @@ footer {
     padding: var(--space-lg);
     border: none;
     border-radius: var(--radius-lg);
+    color: var(--color-text);
+    background-color: var(--color-bg);
 }
 
     .order-dialog::backdrop {
@@ -241,6 +289,8 @@ footer {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-bg);
 }
 
     .order-form__input[type="checkbox"] {
@@ -274,6 +324,10 @@ footer {
     background-color: var(--color-success-bg);
 }
 
+    .success-message[hidden] {
+        display: none;
+    }
+
 /* ===============================
    7. Макет каталога (Grid и фильтры)
    =============================== */
@@ -288,6 +342,7 @@ footer {
 
 .catalog-filters {
     grid-area: filters;
+    align-self: start;
     padding: var(--space-md);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -297,6 +352,23 @@ footer {
 .catalog-products {
     grid-area: products;
 }
+
+.catalog-products__count {
+    margin: 0 0 var(--space-md);
+    color: var(--color-muted);
+}
+
+.catalog-products__empty {
+    padding: var(--space-lg);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    text-align: center;
+    color: var(--color-muted);
+}
+
+    .catalog-products__empty[hidden] {
+        display: none;
+    }
 
 .filters-form {
     display: grid;
@@ -325,6 +397,13 @@ footer {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+.filters-form__actions {
+    display: flex;
+    gap: var(--space-sm);
 }
 
 /* ===============================
@@ -353,4 +432,80 @@ html {
 .breadcrumbs__current::before {
     content: " / ";
     color: var(--color-muted);
+}
+
+/* ===============================
+   9. Избранное в шапке и кнопка «Наверх»
+   =============================== */
+.favorites-count {
+    display: inline-block;
+    min-width: 1.5em;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 14px;
+    text-align: center;
+    color: var(--color-white);
+    background-color: var(--color-primary);
+}
+
+.favorites-link:hover .favorites-count {
+    color: var(--color-primary);
+    background-color: var(--color-white);
+}
+
+.back-to-top {
+    position: fixed;
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+    z-index: 10;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--color-white);
+    background-color: var(--color-primary);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+    .back-to-top:hover {
+        background-color: var(--color-primary-dark);
+    }
+
+    .back-to-top:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+
+.back-to-top--visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ===============================
+   10. Адаптивность
+   =============================== */
+@media (max-width: 900px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .catalog-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "filters"
+            "products";
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
 }
