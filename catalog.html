@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Каталог товаров учебного интернет-магазина.">
-    <title>Каталог товаров — Учебный интернет-магазин</title>
+    <meta name="description" content="Каталог мебели: диваны, кресла, столы, кровати, комоды и стеллажи из натуральных материалов.">
+    <title>Каталог мебели — Лён & Дуб</title>
     <script>
         // Выставляем тему до отрисовки страницы, чтобы не было «мигания».
         (function () {
@@ -19,224 +19,267 @@
             } catch (e) {}
         })();
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="site-header">
         <div class="site-header__inner">
-            <div class="site-header__top">
-                <a class="site-header__logo" href="index.html">ShopProject</a>
-                <div class="site-header__actions">
-                    <a class="button button--secondary favorites-link" href="catalog.html?favorites=1">
-                        ♥ Избранное <span class="favorites-count" data-favorites-count>0</span>
-                    </a>
-                    <button class="button button--secondary" type="button" id="theme-toggle">🌙 Тёмная тема</button>
-                </div>
-            </div>
+            <a class="site-header__logo" href="index.html">Лён <span>&amp;</span> Дуб</a>
             <nav class="site-nav" aria-label="Основная навигация">
                 <ul class="site-nav__list">
                     <li class="site-nav__item">
                         <a class="site-nav__link" href="index.html">Главная</a>
                     </li>
                     <li class="site-nav__item">
-                        <a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a>
-                    </li>
-                    <li class="site-nav__item">
-                        <a class="site-nav__link" href="contacts.html">Контакты</a>
+                        <a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a>
                     </li>
                     <li class="site-nav__item">
                         <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
                     </li>
                     <li class="site-nav__item">
-                        <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-                    </li>
-                    <li class="site-nav__item">
-                        <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
+                        <a class="site-nav__link" href="contacts.html">Контакты</a>
                     </li>
                 </ul>
             </nav>
+            <div class="site-header__actions">
+                <a class="button button--secondary button--small favorites-link" href="catalog.html?favorites=1">
+                    ♥ Избранное <span class="favorites-count" data-favorites-count>0</span>
+                </a>
+                <button class="button button--secondary button--small" type="button" id="theme-toggle">🌙 Тёмная</button>
+            </div>
         </div>
     </header>
 
     <main>
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-            <a class="breadcrumbs__link" href="index.html">Главная</a>
-            <span class="breadcrumbs__current">Каталог</span>
-        </nav>
-
-        <p class="success-message" id="success-message" role="status" hidden>
-            Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.
-        </p>
-
-        <section class="section">
-            <h1>Каталог товаров</h1>
-            <p>
-                На этой странице представлен учебный каталог товаров с поддержкой фильтрации и сеточной раскладки.
-            </p>
+        <section class="page-header">
+            <div class="container">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a class="breadcrumbs__link" href="index.html">Главная</a>
+                    <span class="breadcrumbs__current">Каталог</span>
+                </nav>
+                <h1>Каталог мебели</h1>
+                <p class="page-header__lead">Диваны, кресла, столы, кровати и системы хранения из натуральных материалов. Подберите модель по категории и цене или сохраните понравившиеся в избранное.</p>
+            </div>
         </section>
 
-        <section class="catalog-layout">
-            <aside class="catalog-filters">
-                <h2>Фильтры</h2>
-                <form class="filters-form" action="#" method="get">
-                    <fieldset class="filters-form__fieldset">
-                        <legend class="filters-form__legend">Категория</legend>
-                        <label class="filters-form__label">
-                            <input type="checkbox" name="category" value="all" checked>
-                            Все товары
-                        </label>
-                        <label class="filters-form__label">
-                            <input type="checkbox" name="category" value="popular">
-                            Популярные
-                        </label>
-                        <label class="filters-form__label">
-                            <input type="checkbox" name="category" value="new">
-                            Новинки
-                        </label>
-                    </fieldset>
-                    <fieldset class="filters-form__fieldset">
-                        <legend class="filters-form__legend">Цена</legend>
-                        <label class="filters-form__label" for="price-from">От</label>
-                        <input class="filters-form__input" id="price-from" name="price-from" type="number" min="0" placeholder="0">
-                        <label class="filters-form__label" for="price-to">До</label>
-                        <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-                    </fieldset>
-                    <fieldset class="filters-form__fieldset">
-                        <legend class="filters-form__legend">Избранное</legend>
-                        <label class="filters-form__label">
-                            <input type="checkbox" name="favorites" value="1">
-                            Только избранное
-                        </label>
-                    </fieldset>
-                    <div class="filters-form__actions">
-                        <button class="button button--primary" type="submit">Применить</button>
-                        <button class="button button--secondary" type="reset">Сбросить</button>
-                    </div>
-                </form>
-            </aside>
+        <section class="section">
+            <div class="container catalog-layout">
+                <aside class="catalog-filters" aria-label="Фильтры каталога">
+                    <h2>Фильтры</h2>
+                    <form class="filters-form" action="#" method="get">
+                        <fieldset class="filters-form__fieldset">
+                            <legend class="filters-form__legend">Категория</legend>
+                            <label class="filters-form__label">
+                                <input type="checkbox" name="category" value="all" checked>
+                                Все товары
+                            </label>
+                            <label class="filters-form__label">
+                                <input type="checkbox" name="category" value="popular">
+                                Популярные
+                            </label>
+                            <label class="filters-form__label">
+                                <input type="checkbox" name="category" value="new">
+                                Новинки
+                            </label>
+                        </fieldset>
+                        <fieldset class="filters-form__fieldset">
+                            <legend class="filters-form__legend">Цена, ₽</legend>
+                            <div class="filters-form__row">
+                                <div>
+                                    <label class="filters-form__label" for="price-from">От</label>
+                                    <input class="filters-form__input" id="price-from" name="price-from" type="number" min="0" step="100" placeholder="0">
+                                </div>
+                                <div>
+                                    <label class="filters-form__label" for="price-to">До</label>
+                                    <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" step="100" placeholder="70000">
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="filters-form__fieldset">
+                            <legend class="filters-form__legend">Избранное</legend>
+                            <label class="filters-form__label">
+                                <input type="checkbox" name="favorites" value="1">
+                                Только избранное
+                            </label>
+                        </fieldset>
+                        <div class="filters-form__actions">
+                            <button class="button button--primary" type="submit">Применить</button>
+                            <button class="button button--secondary" type="reset">Сбросить</button>
+                        </div>
+                    </form>
+                </aside>
 
-            <section class="catalog-products">
-                <h2>Список товаров</h2>
-                <p class="catalog-products__count" id="catalog-count" aria-live="polite"></p>
-                <p class="catalog-products__empty" id="catalog-empty" hidden>
-                    По выбранным фильтрам ничего не найдено.
-                </p>
-                <div class="products-grid">
-                    <article class="product-card" data-id="1" data-category="popular" data-price="1000">
-                        <h3 class="product-card__title">Товар 1</h3>
-                        <p class="product-card__description">Краткое описание учебного товара.</p>
-                        <p class="product-card__price">Цена: 1000 руб.</p>
-                        <div class="product-card__actions">
-                            <button class="button button--primary product-card__button" type="button" data-product="Товар 1">
-                                Заказать
-                            </button>
-                            <button class="button button--secondary product-card__favorite" type="button" data-id="1" aria-pressed="false">
-                                ♡ В избранное
-                            </button>
+                <section class="catalog-products" aria-label="Список товаров">
+                    <div class="catalog-products__top">
+                        <h2>Все модели</h2>
+                        <p class="catalog-products__count" id="catalog-count" aria-live="polite"></p>
+                    </div>
+                    <p class="catalog-products__empty" id="catalog-empty" hidden>
+                        По выбранным фильтрам ничего не найдено. Попробуйте изменить параметры или сбросить фильтры.
+                    </p>
+                    <div class="products-grid">
+                    <article class="product-card" data-id="1" data-category="popular" data-price="64900">
+                        <div class="product-card__media">
+                            <img class="product-card__image" src="images/sofa-nord.jpg" onerror="this.onerror=null;this.src='images/sofa-nord.svg'" alt="Диван «Норд» в обивке из зелёного велюра" width="600" height="450" loading="lazy">
+                            <span class="product-card__badge">Хит продаж</span>
+                            <button class="product-card__favorite" type="button" data-id="1" aria-pressed="false" aria-label="Добавить в избранное">♡</button>
+                        </div>
+                        <div class="product-card__body">
+                            <p class="product-card__category">Диваны</p>
+                            <h3 class="product-card__title">Диван «Норд»</h3>
+                            <p class="product-card__description">Трёхместный диван в обивке из мягкого велюра. Глубокая посадка, съёмные чехлы и каркас из берёзы.</p>
+                            <div class="product-card__footer">
+                                <p class="product-card__price">64&nbsp;900&nbsp;₽</p>
+                                <button class="button button--primary button--small" type="button" data-product="Диван «Норд»">Заказать</button>
+                            </div>
                         </div>
                     </article>
-                    <article class="product-card" data-id="2" data-category="popular new" data-price="1500">
-                        <h3 class="product-card__title">Товар 2</h3>
-                        <p class="product-card__description">Краткое описание учебного товара.</p>
-                        <p class="product-card__price">Цена: 1500 руб.</p>
-                        <div class="product-card__actions">
-                            <button class="button button--primary product-card__button" type="button" data-product="Товар 2">
-                                Заказать
-                            </button>
-                            <button class="button button--secondary product-card__favorite" type="button" data-id="2" aria-pressed="false">
-                                ♡ В избранное
-                            </button>
+                    <article class="product-card" data-id="2" data-category="popular new" data-price="24900">
+                        <div class="product-card__media">
+                            <img class="product-card__image" src="images/armchair-bergen.jpg" onerror="this.onerror=null;this.src='images/armchair-bergen.svg'" alt="Кресло «Берген» с высокой спинкой бежевого цвета" width="600" height="450" loading="lazy">
+                            <span class="product-card__badge">Новинка</span>
+                            <button class="product-card__favorite" type="button" data-id="2" aria-pressed="false" aria-label="Добавить в избранное">♡</button>
+                        </div>
+                        <div class="product-card__body">
+                            <p class="product-card__category">Кресла</p>
+                            <h3 class="product-card__title">Кресло «Берген»</h3>
+                            <p class="product-card__description">Уютное кресло с высокой спинкой и обивкой из фактурного букле. Подходит для чтения и отдыха.</p>
+                            <div class="product-card__footer">
+                                <p class="product-card__price">24&nbsp;900&nbsp;₽</p>
+                                <button class="button button--primary button--small" type="button" data-product="Кресло «Берген»">Заказать</button>
+                            </div>
                         </div>
                     </article>
-                    <article class="product-card" data-id="3" data-category="new" data-price="2000">
-                        <h3 class="product-card__title">Товар 3</h3>
-                        <p class="product-card__description">Краткое описание учебного товара.</p>
-                        <p class="product-card__price">Цена: 2000 руб.</p>
-                        <div class="product-card__actions">
-                            <button class="button button--primary product-card__button" type="button" data-product="Товар 3">
-                                Заказать
-                            </button>
-                            <button class="button button--secondary product-card__favorite" type="button" data-id="3" aria-pressed="false">
-                                ♡ В избранное
-                            </button>
+                    <article class="product-card" data-id="3" data-category="new" data-price="38500">
+                        <div class="product-card__media">
+                            <img class="product-card__image" src="images/table-fjord.jpg" onerror="this.onerror=null;this.src='images/table-fjord.svg'" alt="Обеденный стол «Фьорд» из массива дуба" width="600" height="450" loading="lazy">
+                            <span class="product-card__badge">Новинка</span>
+                            <button class="product-card__favorite" type="button" data-id="3" aria-pressed="false" aria-label="Добавить в избранное">♡</button>
+                        </div>
+                        <div class="product-card__body">
+                            <p class="product-card__category">Столы</p>
+                            <h3 class="product-card__title">Обеденный стол «Фьорд»</h3>
+                            <p class="product-card__description">Стол из массива дуба с матовым покрытием маслом. Рассчитан на шесть человек, ножки из цельного бруса.</p>
+                            <div class="product-card__footer">
+                                <p class="product-card__price">38&nbsp;500&nbsp;₽</p>
+                                <button class="button button--primary button--small" type="button" data-product="Обеденный стол «Фьорд»">Заказать</button>
+                            </div>
                         </div>
                     </article>
-                    <article class="product-card" data-id="4" data-category="popular" data-price="2500">
-                        <h3 class="product-card__title">Товар 4</h3>
-                        <p class="product-card__description">Краткое описание учебного товара.</p>
-                        <p class="product-card__price">Цена: 2500 руб.</p>
-                        <div class="product-card__actions">
-                            <button class="button button--primary product-card__button" type="button" data-product="Товар 4">
-                                Заказать
-                            </button>
-                            <button class="button button--secondary product-card__favorite" type="button" data-id="4" aria-pressed="false">
-                                ♡ В избранное
-                            </button>
+                    <article class="product-card" data-id="4" data-category="popular" data-price="52000">
+                        <div class="product-card__media">
+                            <img class="product-card__image" src="images/bed-scandi.jpg" onerror="this.onerror=null;this.src='images/bed-scandi.svg'" alt="Кровать «Сканди» с мягким изголовьем" width="600" height="450" loading="lazy">
+                            <span class="product-card__badge">Хит продаж</span>
+                            <button class="product-card__favorite" type="button" data-id="4" aria-pressed="false" aria-label="Добавить в избранное">♡</button>
+                        </div>
+                        <div class="product-card__body">
+                            <p class="product-card__category">Кровати</p>
+                            <h3 class="product-card__title">Кровать «Сканди»</h3>
+                            <p class="product-card__description">Кровать 160×200 см с мягким изголовьем и каркасом из бука. Ортопедическое основание в комплекте.</p>
+                            <div class="product-card__footer">
+                                <p class="product-card__price">52&nbsp;000&nbsp;₽</p>
+                                <button class="button button--primary button--small" type="button" data-product="Кровать «Сканди»">Заказать</button>
+                            </div>
                         </div>
                     </article>
-                    <article class="product-card" data-id="5" data-category="new" data-price="3000">
-                        <h3 class="product-card__title">Товар 5</h3>
-                        <p class="product-card__description">Краткое описание учебного товара.</p>
-                        <p class="product-card__price">Цена: 3000 руб.</p>
-                        <div class="product-card__actions">
-                            <button class="button button--primary product-card__button" type="button" data-product="Товар 5">
-                                Заказать
-                            </button>
-                            <button class="button button--secondary product-card__favorite" type="button" data-id="5" aria-pressed="false">
-                                ♡ В избранное
-                            </button>
+                    <article class="product-card" data-id="5" data-category="new" data-price="29900">
+                        <div class="product-card__media">
+                            <img class="product-card__image" src="images/dresser-elba.jpg" onerror="this.onerror=null;this.src='images/dresser-elba.svg'" alt="Комод «Эльба» с тремя ящиками" width="600" height="450" loading="lazy">
+                            <span class="product-card__badge">Новинка</span>
+                            <button class="product-card__favorite" type="button" data-id="5" aria-pressed="false" aria-label="Добавить в избранное">♡</button>
+                        </div>
+                        <div class="product-card__body">
+                            <p class="product-card__category">Комоды</p>
+                            <h3 class="product-card__title">Комод «Эльба»</h3>
+                            <p class="product-card__description">Вместительный комод с тремя ящиками на доводчиках. Фасады из шпона дуба, ручки из латуни.</p>
+                            <div class="product-card__footer">
+                                <p class="product-card__price">29&nbsp;900&nbsp;₽</p>
+                                <button class="button button--primary button--small" type="button" data-product="Комод «Эльба»">Заказать</button>
+                            </div>
                         </div>
                     </article>
-                    <article class="product-card" data-id="6" data-category="popular new" data-price="4000">
-                        <h3 class="product-card__title">Товар 6</h3>
-                        <p class="product-card__description">Краткое описание учебного товара.</p>
-                        <p class="product-card__price">Цена: 4000 руб.</p>
-                        <div class="product-card__actions">
-                            <button class="button button--primary product-card__button" type="button" data-product="Товар 6">
-                                Заказать
-                            </button>
-                            <button class="button button--secondary product-card__favorite" type="button" data-id="6" aria-pressed="false">
-                                ♡ В избранное
-                            </button>
+                    <article class="product-card" data-id="6" data-category="popular new" data-price="21900">
+                        <div class="product-card__media">
+                            <img class="product-card__image" src="images/shelf-vega.jpg" onerror="this.onerror=null;this.src='images/shelf-vega.svg'" alt="Открытый стеллаж «Вега» из ясеня с книгами и растениями" width="600" height="450" loading="lazy">
+                            <span class="product-card__badge">Хит продаж</span>
+                            <button class="product-card__favorite" type="button" data-id="6" aria-pressed="false" aria-label="Добавить в избранное">♡</button>
+                        </div>
+                        <div class="product-card__body">
+                            <p class="product-card__category">Стеллажи</p>
+                            <h3 class="product-card__title">Стеллаж «Вега»</h3>
+                            <p class="product-card__description">Открытый стеллаж из ясеня с несколькими ярусами. Подходит для книг, растений и декора.</p>
+                            <div class="product-card__footer">
+                                <p class="product-card__price">21&nbsp;900&nbsp;₽</p>
+                                <button class="button button--primary button--small" type="button" data-product="Стеллаж «Вега»">Заказать</button>
+                            </div>
                         </div>
                     </article>
-                </div>
-            </section>
+                    </div>
+                </section>
+            </div>
         </section>
     </main>
 
-    <footer class="site-footer" id="contacts">
-        <div class="site-header__inner">
-            <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-            <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__grid">
+                <div class="site-footer__col">
+                    <a class="site-footer__logo" href="index.html">Лён &amp; Дуб</a>
+                    <p class="site-footer__text">Мебель для спокойного дома: натуральные материалы, продуманные формы и аккуратная работа мастеров.</p>
+                </div>
+                <div class="site-footer__col">
+                    <h2 class="site-footer__title">Навигация</h2>
+                    <ul class="site-footer__list">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="index.html#advantages">Преимущества</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="site-footer__col">
+                    <h2 class="site-footer__title">Контакты</h2>
+                    <ul class="site-footer__list">
+                        <li><a href="tel:+74952874316">+7 (495) 287-43-16</a></li>
+                        <li><a href="mailto:info@lenidub.ru">info@lenidub.ru</a></li>
+                        <li>г. Москва, ул. Пятницкая, д. 42, стр. 1</li>
+                        <li>Ежедневно с 10:00 до 21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="site-footer__copy">&copy; 2026 Лён &amp; Дуб. Все права защищены.</p>
         </div>
     </footer>
 
     <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-        <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
+        <h2 class="order-dialog__title" id="order-dialog-title">Оставить заявку</h2>
+        <p class="order-dialog__product" id="order-product-line" hidden>Вы выбрали: <strong id="order-product-name"></strong></p>
         <form class="order-form" id="order-form" action="#" method="post" novalidate>
             <input type="hidden" id="selected-product" name="product">
             <div class="order-form__field">
                 <label class="order-form__label" for="order-name">Имя</label>
-                <input class="order-form__input" id="order-name" name="name" type="text" required>
+                <input class="order-form__input" id="order-name" name="name" type="text" autocomplete="name" required>
             </div>
             <div class="order-form__field">
                 <label class="order-form__label" for="order-email">E-mail</label>
-                <input class="order-form__input" id="order-email" name="email" type="email" required>
+                <input class="order-form__input" id="order-email" name="email" type="email" autocomplete="email" required>
             </div>
             <div class="order-form__field">
                 <label class="order-form__label" for="order-phone">Телефон</label>
-                <input class="order-form__input" id="order-phone" name="phone" type="tel" required>
+                <input class="order-form__input" id="order-phone" name="phone" type="tel" autocomplete="tel" required>
             </div>
             <div class="order-form__field">
-                <label class="order-form__label" for="order-date">Дата</label>
+                <label class="order-form__label" for="order-date">Удобная дата для связи</label>
                 <input class="order-form__input" id="order-date" name="date" type="date" required>
             </div>
             <div class="order-form__field">
-                <label class="order-form__label" for="order-theme">Тема</label>
+                <label class="order-form__label" for="order-theme">Тема обращения</label>
                 <select class="order-form__input" id="order-theme" name="theme">
-                    <option value="question">Вопрос по товару</option>
                     <option value="order">Оформление заказа</option>
+                    <option value="question">Вопрос по товару</option>
+                    <option value="consultation">Консультация дизайнера</option>
                 </select>
             </div>
             <div class="order-form__field">
@@ -245,7 +288,7 @@
             </div>
             <div class="order-form__field">
                 <label class="order-form__label">
-                    <input type="checkbox" name="agreement" required> Согласие на обработку данных
+                    <input class="order-form__input" type="checkbox" name="agreement" required> Согласен на обработку персональных данных
                 </label>
             </div>
             <div class="order-form__actions">
@@ -254,6 +297,10 @@
             </div>
         </form>
     </dialog>
+
+    <p class="success-message" id="success-message" role="status" hidden>
+        Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.
+    </p>
 
     <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
 
