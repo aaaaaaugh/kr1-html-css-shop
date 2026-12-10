@@ -1,16 +1,38 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Каталог товаров учебного интернет-магазина.">
     <title>Каталог товаров — Учебный интернет-магазин</title>
+    <script>
+        // Выставляем тему до отрисовки страницы, чтобы не было «мигания».
+        (function () {
+            try {
+                var theme = localStorage.getItem('shop-theme');
+                if (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+                if (theme) {
+                    document.documentElement.setAttribute('data-theme', theme);
+                }
+            } catch (e) {}
+        })();
+    </script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="site-header">
         <div class="site-header__inner">
-            <a class="site-header__logo" href="index.html">ShopProject</a>
+            <div class="site-header__top">
+                <a class="site-header__logo" href="index.html">ShopProject</a>
+                <div class="site-header__actions">
+                    <a class="button button--secondary favorites-link" href="catalog.html?favorites=1">
+                        ♥ Избранное <span class="favorites-count" data-favorites-count>0</span>
+                    </a>
+                    <button class="button button--secondary" type="button" id="theme-toggle">🌙 Тёмная тема</button>
+                </div>
+            </div>
             <nav class="site-nav" aria-label="Основная навигация">
                 <ul class="site-nav__list">
                     <li class="site-nav__item">
@@ -42,6 +64,10 @@
             <span class="breadcrumbs__current">Каталог</span>
         </nav>
 
+        <p class="success-message" id="success-message" role="status" hidden>
+            Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.
+        </p>
+
         <section class="section">
             <h1>Каталог товаров</h1>
             <p>
@@ -56,7 +82,7 @@
                     <fieldset class="filters-form__fieldset">
                         <legend class="filters-form__legend">Категория</legend>
                         <label class="filters-form__label">
-                            <input type="checkbox" name="category" value="all">
+                            <input type="checkbox" name="category" value="all" checked>
                             Все товары
                         </label>
                         <label class="filters-form__label">
@@ -75,36 +101,104 @@
                         <label class="filters-form__label" for="price-to">До</label>
                         <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000">
                     </fieldset>
-                    <button class="button button--primary" type="submit">Применить</button>
+                    <fieldset class="filters-form__fieldset">
+                        <legend class="filters-form__legend">Избранное</legend>
+                        <label class="filters-form__label">
+                            <input type="checkbox" name="favorites" value="1">
+                            Только избранное
+                        </label>
+                    </fieldset>
+                    <div class="filters-form__actions">
+                        <button class="button button--primary" type="submit">Применить</button>
+                        <button class="button button--secondary" type="reset">Сбросить</button>
+                    </div>
                 </form>
             </aside>
 
             <section class="catalog-products">
                 <h2>Список товаров</h2>
+                <p class="catalog-products__count" id="catalog-count" aria-live="polite"></p>
+                <p class="catalog-products__empty" id="catalog-empty" hidden>
+                    По выбранным фильтрам ничего не найдено.
+                </p>
                 <div class="products-grid">
-                    <article class="product-card">
+                    <article class="product-card" data-id="1" data-category="popular" data-price="1000">
                         <h3 class="product-card__title">Товар 1</h3>
                         <p class="product-card__description">Краткое описание учебного товара.</p>
                         <p class="product-card__price">Цена: 1000 руб.</p>
-                        <button class="button button--primary product-card__button" type="button" data-product="Товар 1">
-                            Заказать
-                        </button>
+                        <div class="product-card__actions">
+                            <button class="button button--primary product-card__button" type="button" data-product="Товар 1">
+                                Заказать
+                            </button>
+                            <button class="button button--secondary product-card__favorite" type="button" data-id="1" aria-pressed="false">
+                                ♡ В избранное
+                            </button>
+                        </div>
                     </article>
-                    <article class="product-card">
+                    <article class="product-card" data-id="2" data-category="popular new" data-price="1500">
                         <h3 class="product-card__title">Товар 2</h3>
                         <p class="product-card__description">Краткое описание учебного товара.</p>
                         <p class="product-card__price">Цена: 1500 руб.</p>
-                        <button class="button button--primary product-card__button" type="button" data-product="Товар 2">
-                            Заказать
-                        </button>
+                        <div class="product-card__actions">
+                            <button class="button button--primary product-card__button" type="button" data-product="Товар 2">
+                                Заказать
+                            </button>
+                            <button class="button button--secondary product-card__favorite" type="button" data-id="2" aria-pressed="false">
+                                ♡ В избранное
+                            </button>
+                        </div>
                     </article>
-                    <article class="product-card">
+                    <article class="product-card" data-id="3" data-category="new" data-price="2000">
                         <h3 class="product-card__title">Товар 3</h3>
                         <p class="product-card__description">Краткое описание учебного товара.</p>
                         <p class="product-card__price">Цена: 2000 руб.</p>
-                        <button class="button button--primary product-card__button" type="button" data-product="Товар 3">
-                            Заказать
-                        </button>
+                        <div class="product-card__actions">
+                            <button class="button button--primary product-card__button" type="button" data-product="Товар 3">
+                                Заказать
+                            </button>
+                            <button class="button button--secondary product-card__favorite" type="button" data-id="3" aria-pressed="false">
+                                ♡ В избранное
+                            </button>
+                        </div>
+                    </article>
+                    <article class="product-card" data-id="4" data-category="popular" data-price="2500">
+                        <h3 class="product-card__title">Товар 4</h3>
+                        <p class="product-card__description">Краткое описание учебного товара.</p>
+                        <p class="product-card__price">Цена: 2500 руб.</p>
+                        <div class="product-card__actions">
+                            <button class="button button--primary product-card__button" type="button" data-product="Товар 4">
+                                Заказать
+                            </button>
+                            <button class="button button--secondary product-card__favorite" type="button" data-id="4" aria-pressed="false">
+                                ♡ В избранное
+                            </button>
+                        </div>
+                    </article>
+                    <article class="product-card" data-id="5" data-category="new" data-price="3000">
+                        <h3 class="product-card__title">Товар 5</h3>
+                        <p class="product-card__description">Краткое описание учебного товара.</p>
+                        <p class="product-card__price">Цена: 3000 руб.</p>
+                        <div class="product-card__actions">
+                            <button class="button button--primary product-card__button" type="button" data-product="Товар 5">
+                                Заказать
+                            </button>
+                            <button class="button button--secondary product-card__favorite" type="button" data-id="5" aria-pressed="false">
+                                ♡ В избранное
+                            </button>
+                        </div>
+                    </article>
+                    <article class="product-card" data-id="6" data-category="popular new" data-price="4000">
+                        <h3 class="product-card__title">Товар 6</h3>
+                        <p class="product-card__description">Краткое описание учебного товара.</p>
+                        <p class="product-card__price">Цена: 4000 руб.</p>
+                        <div class="product-card__actions">
+                            <button class="button button--primary product-card__button" type="button" data-product="Товар 6">
+                                Заказать
+                            </button>
+                            <button class="button button--secondary product-card__favorite" type="button" data-id="6" aria-pressed="false">
+                                ♡ В избранное
+                            </button>
+                        </div>
                     </article>
                 </div>
             </section>
@@ -117,6 +211,51 @@
             <p>Дисциплина: Фронтенд и бэкенд разработка</p>
         </div>
     </footer>
+
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+        <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
+        <form class="order-form" id="order-form" action="#" method="post" novalidate>
+            <input type="hidden" id="selected-product" name="product">
+            <div class="order-form__field">
+                <label class="order-form__label" for="order-name">Имя</label>
+                <input class="order-form__input" id="order-name" name="name" type="text" required>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="order-email">E-mail</label>
+                <input class="order-form__input" id="order-email" name="email" type="email" required>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="order-phone">Телефон</label>
+                <input class="order-form__input" id="order-phone" name="phone" type="tel" required>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="order-date">Дата</label>
+                <input class="order-form__input" id="order-date" name="date" type="date" required>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="order-theme">Тема</label>
+                <select class="order-form__input" id="order-theme" name="theme">
+                    <option value="question">Вопрос по товару</option>
+                    <option value="order">Оформление заказа</option>
+                </select>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="order-comment">Комментарий</label>
+                <textarea class="order-form__input" id="order-comment" name="comment" rows="3"></textarea>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label">
+                    <input type="checkbox" name="agreement" required> Согласие на обработку данных
+                </label>
+            </div>
+            <div class="order-form__actions">
+                <button class="button button--secondary" type="button" id="close-order-dialog">Закрыть</button>
+                <button class="button button--primary" type="submit">Отправить заявку</button>
+            </div>
+        </form>
+    </dialog>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
 
     <script src="js/main.js"></script>
 </body>
