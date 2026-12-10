@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Контактная информация учебного интернет-магазина.">
-    <title>Контакты — Учебный интернет-магазин</title>
+    <meta name="description" content="Контакты магазина мебели «Лён & Дуб» в Москве: телефон, e-mail, адрес шоурума и часы работы.">
+    <title>Контакты — Лён & Дуб</title>
     <script>
         // Выставляем тему до отрисовки страницы, чтобы не было «мигания».
         (function () {
@@ -19,20 +19,15 @@
             } catch (e) {}
         })();
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="site-header">
         <div class="site-header__inner">
-            <div class="site-header__top">
-                <a class="site-header__logo" href="index.html">ShopProject</a>
-                <div class="site-header__actions">
-                    <a class="button button--secondary favorites-link" href="catalog.html?favorites=1">
-                        ♥ Избранное <span class="favorites-count" data-favorites-count>0</span>
-                    </a>
-                    <button class="button button--secondary" type="button" id="theme-toggle">🌙 Тёмная тема</button>
-                </div>
-            </div>
+            <a class="site-header__logo" href="index.html">Лён <span>&amp;</span> Дуб</a>
             <nav class="site-nav" aria-label="Основная навигация">
                 <ul class="site-nav__list">
                     <li class="site-nav__item">
@@ -42,55 +37,155 @@
                         <a class="site-nav__link" href="catalog.html">Каталог</a>
                     </li>
                     <li class="site-nav__item">
-                        <a class="site-nav__link site-nav__link--active" href="contacts.html">Контакты</a>
-                    </li>
-                    <li class="site-nav__item">
                         <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
                     </li>
                     <li class="site-nav__item">
-                        <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-                    </li>
-                    <li class="site-nav__item">
-                        <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
+                        <a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page">Контакты</a>
                     </li>
                 </ul>
             </nav>
+            <div class="site-header__actions">
+                <a class="button button--secondary button--small favorites-link" href="catalog.html?favorites=1">
+                    ♥ Избранное <span class="favorites-count" data-favorites-count>0</span>
+                </a>
+                <button class="button button--secondary button--small" type="button" id="theme-toggle">🌙 Тёмная</button>
+            </div>
         </div>
     </header>
 
     <main>
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-            <a class="breadcrumbs__link" href="index.html">Главная</a>
-            <span class="breadcrumbs__current">Контакты</span>
-        </nav>
+        <section class="page-header">
+            <div class="container">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a class="breadcrumbs__link" href="index.html">Главная</a>
+                    <span class="breadcrumbs__current">Контакты</span>
+                </nav>
+                <h1>Контакты</h1>
+                <p class="page-header__lead">Позвоните, напишите или приезжайте в шоурум: мы поможем выбрать мебель, рассчитаем стоимость доставки и ответим на любые вопросы.</p>
+            </div>
+        </section>
 
         <section class="section">
-            <h1>Контакты</h1>
-            <p>
-                Здесь размещается контактная информация учебного интернет-магазина.
-            </p>
-            <ul>
-                <li>Телефон: +7 (900) 000-00-00</li>
-                <li>E-mail: info@example.com</li>
-                <li>Адрес: г. Москва, учебный проект</li>
-            </ul>
+            <div class="container">
+                <div class="contact-cards">
+                    <article class="contact-card">
+                        <p class="contact-card__label">Телефон</p>
+                        <p class="contact-card__value"><a href="tel:+74952874316">+7 (495) 287-43-16</a></p>
+                        <p class="contact-card__note">Звонки принимаем ежедневно с 10:00 до 21:00.</p>
+                    </article>
+                    <article class="contact-card">
+                        <p class="contact-card__label">E-mail</p>
+                        <p class="contact-card__value"><a href="mailto:info@lenidub.ru">info@lenidub.ru</a></p>
+                        <p class="contact-card__note">Отвечаем на письма в течение одного рабочего дня.</p>
+                    </article>
+                    <article class="contact-card">
+                        <p class="contact-card__label">Шоурум</p>
+                        <p class="contact-card__value">г. Москва, ул. Пятницкая, д. 42, стр. 1</p>
+                        <p class="contact-card__note">Пять минут пешком от станции метро «Новокузнецкая».</p>
+                    </article>
+                    <article class="contact-card">
+                        <p class="contact-card__label">Часы работы</p>
+                        <p class="contact-card__value">Ежедневно, 10:00–21:00</p>
+                        <p class="contact-card__note">Без перерывов и выходных. Для консультации дизайнера лучше записаться заранее.</p>
+                    </article>
+                </div>
+            </div>
         </section>
 
         <section class="section" id="feedback">
-            <h2>Обратная связь</h2>
-            <p>
-                Для отправки заявки используйте форму в модальном окне на главной странице.
-            </p>
-            <a class="button button--primary" href="index.html#contacts">Перейти к форме</a>
+            <div class="container">
+                <div class="cta">
+                    <div class="cta__content">
+                        <h2>Остались вопросы?</h2>
+                        <p>Оставьте заявку, и менеджер свяжется с вами в удобное время, подберёт подходящие модели и подготовит расчёт стоимости с доставкой и сборкой.</p>
+                    </div>
+                    <div class="cta__actions">
+                        <button class="button button--primary" type="button" data-product="Консультация менеджера">Оставить заявку</button>
+                        <a class="button button--secondary" href="catalog.html">Перейти в каталог</a>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 
-    <footer class="site-footer" id="contacts">
-        <div class="site-header__inner">
-            <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-            <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__grid">
+                <div class="site-footer__col">
+                    <a class="site-footer__logo" href="index.html">Лён &amp; Дуб</a>
+                    <p class="site-footer__text">Мебель для спокойного дома: натуральные материалы, продуманные формы и аккуратная работа мастеров.</p>
+                </div>
+                <div class="site-footer__col">
+                    <h2 class="site-footer__title">Навигация</h2>
+                    <ul class="site-footer__list">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="index.html#advantages">Преимущества</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="site-footer__col">
+                    <h2 class="site-footer__title">Контакты</h2>
+                    <ul class="site-footer__list">
+                        <li><a href="tel:+74952874316">+7 (495) 287-43-16</a></li>
+                        <li><a href="mailto:info@lenidub.ru">info@lenidub.ru</a></li>
+                        <li>г. Москва, ул. Пятницкая, д. 42, стр. 1</li>
+                        <li>Ежедневно с 10:00 до 21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="site-footer__copy">&copy; 2026 Лён &amp; Дуб. Все права защищены.</p>
         </div>
     </footer>
+
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+        <h2 class="order-dialog__title" id="order-dialog-title">Оставить заявку</h2>
+        <p class="order-dialog__product" id="order-product-line" hidden>Вы выбрали: <strong id="order-product-name"></strong></p>
+        <form class="order-form" id="order-form" action="#" method="post" novalidate>
+            <input type="hidden" id="selected-product" name="product">
+            <div class="order-form__field">
+                <label class="order-form__label" for="order-name">Имя</label>
+                <input class="order-form__input" id="order-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="order-email">E-mail</label>
+                <input class="order-form__input" id="order-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="order-phone">Телефон</label>
+                <input class="order-form__input" id="order-phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="order-date">Удобная дата для связи</label>
+                <input class="order-form__input" id="order-date" name="date" type="date" required>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="order-theme">Тема обращения</label>
+                <select class="order-form__input" id="order-theme" name="theme">
+                    <option value="order">Оформление заказа</option>
+                    <option value="question">Вопрос по товару</option>
+                    <option value="consultation">Консультация дизайнера</option>
+                </select>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label" for="order-comment">Комментарий</label>
+                <textarea class="order-form__input" id="order-comment" name="comment" rows="3"></textarea>
+            </div>
+            <div class="order-form__field">
+                <label class="order-form__label">
+                    <input class="order-form__input" type="checkbox" name="agreement" required> Согласен на обработку персональных данных
+                </label>
+            </div>
+            <div class="order-form__actions">
+                <button class="button button--secondary" type="button" id="close-order-dialog">Закрыть</button>
+                <button class="button button--primary" type="submit">Отправить заявку</button>
+            </div>
+        </form>
+    </dialog>
+
+    <p class="success-message" id="success-message" role="status" hidden>
+        Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.
+    </p>
 
     <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
 
